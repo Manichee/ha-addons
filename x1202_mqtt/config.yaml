@@ -1,0 +1,19 @@
+name: "X1202 UPS (MQTT)"
+version: "1.0.0"
+slug: "x1202_mqtt"
+description: "Reads the Geekworm X1202 UPS (battery %, voltage, AC power) and publishes it to Home Assistant over MQTT. Never shuts anything down."
+url: "https://wiki.geekworm.com/X1202"
+arch:
+  - aarch64
+init: false
+startup: services
+boot: auto
+devices:
+  - /dev/i2c-1
+  - /dev/gpiochip0
+services:
+  - mqtt:want
+options:
+  interval: 30
+schema:
+  interval: "int(10,3600)"
